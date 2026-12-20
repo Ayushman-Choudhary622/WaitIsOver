@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AyuEdu — The Wait Is Over</title>
+  <meta name="description" content="The official AyuEdu Class 10 Board Prep launch premiere. Countdown to 4:50 PM IST, live launch film until 5:00 PM IST, and the official reveal!" />
+  <meta property="og:title" content="AyuEdu — The Wait Is Over" />
+  <meta property="og:description" content="Join the live launch premiere at 4:50 PM IST and unlock AyuEdu at 5:00 PM sharp!" />
+  <meta property="og:image" content="assets/logo_emblem.png" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0b1936" />
+  <link rel="icon" type="image/png" href="assets/logo_emblem.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <div class="bg-grid"></div>
+    <svg class="orbital-rings" viewBox="0 0 900 900" fill="none">
+      <circle cx="450" cy="450" r="260" stroke="rgba(56,189,248,0.16)" stroke-width="1.5" stroke-dasharray="10 12" />
+      <circle cx="450" cy="450" r="350" stroke="rgba(37,99,235,0.16)" stroke-width="1.5" stroke-dasharray="6 16" />
+      <circle cx="450" cy="450" r="425" stroke="rgba(186,230,253,0.08)" stroke-width="1" />
+    </svg>
+    <div id="stars-layer" class="stars-layer"></div>
+  </div>
+
+  <!-- Fullscreen Party Popper & Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Corner Celebration Trigger -->
+  <button id="floating-pop-btn" class="floating-pop-btn" type="button" title="Fire party poppers!" aria-label="Fire party poppers">
+    <span class="pop-emoji">🎉</span>
+  </button>
+
+  <!-- Subtle Sound Toggle Chip (top-right) -->
+  <button id="global-sound-btn" class="sound-chip" type="button" aria-pressed="false" title="Toggle celebration &amp; video sound">
+    <span id="global-sound-icon" aria-hidden="true">🔇</span>
+    <span id="global-sound-label">Enable Sound</span>
+  </button>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Main Shell -->
+  <main class="shell">
+
+    <!-- ==================== PHASE 1: COUNTDOWN TO 4:50 PM IST ==================== -->
+    <section id="phase-countdown" class="phase phase-active" aria-label="Launch countdown">
+      <div class="brand-crest-wrap">
+        <div class="crest-glow"></div>
+        <img src="assets/logo_emblem.png" alt="AyuEdu Logo" class="brand-crest" />
+      </div>
+
+      <div class="status-pill">
+        <span class="pulse-dot cyan"></span>
+        <span>Premiere Event &bull; Today at 4:50 PM IST</span>
+      </div>
+
+      <h1 class="hero-title">
+        The Wait Is <span class="gradient-text">Almost Over.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Get ready for <strong>AyuEdu</strong> &mdash; Class 10 Board Mastery. Our launch film premieres at
+        <strong>4:50 PM IST</strong> and plays live until the official website unlocks at
+        <strong>5:00 PM sharp</strong>!
+      </p>
+
+      <!-- Countdown Timer -->
+      <div class="countdown-card glass-panel" role="timer" aria-live="off">
+        <div class="countdown-eyebrow">Launch Film Premieres In</div>
+        <div class="countdown-grid">
+          <div class="time-unit">
+            <div class="time-value" id="cd-hours">00</div>
+            <div class="time-label">Hours</div>
+          </div>
+          <div class="time-sep" aria-hidden="true">:</div>
+          <div class="time-unit">
+            <div class="time-value" id="cd-minutes">00</div>
+            <div class="time-label">Minutes</div>
+          </div>
+          <div class="time-sep" aria-hidden="true">:</div>
+          <div class="time-unit">
+            <div class="time-value" id="cd-seconds">00</div>
+            <div class="time-label">Seconds</div>
+          </div>
+        </div>
+
+        <div class="progress-wrap" aria-hidden="true">
+          <div id="cd-progress" class="progress-fill"></div>
+        </div>
+        <div class="countdown-foot">
+          <span>Target: <strong>4:50:00 PM IST</strong></span>
+          <span class="dot-sep">&bull;</span>
+          <span>Live Link Unlocks: <strong>5:00:00 PM IST</strong></span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="action-row">
+        <button id="cd-pop-btn" class="btn btn-primary" type="button">
+          <span>🎉 Pop Party Poppers</span>
+        </button>
+        <button id="cd-sound-btn" class="btn btn-glass" type="button">
+          <span>🔔 Turn On Premiere Sound</span>
+        </button>
+      </div>
+
+      <!-- Event Schedule Timeline -->
+      <div class="timeline-card glass-panel">
+        <div class="timeline-step active">
+          <div class="step-badge">NOW</div>
+          <div class="step-text">
+            <strong>Countdown Live</strong>
+            <span>Hang tight &amp; celebrate</span>
+          </div>
+        </div>
+        <div class="timeline-arrow" aria-hidden="true">&rarr;</div>
+        <div class="timeline-step">
+          <div class="step-badge">4:50 PM</div>
+          <div class="step-text">
+            <strong>Launch Film Premiere</strong>
+            <span>Loops live until 5:00 PM</span>
+          </div>
+        </div>
+        <div class="timeline-arrow" aria-hidden="true">&rarr;</div>
+        <div class="timeline-step">
+          <div class="step-badge gold">5:00 PM</div>
+          <div class="step-text">
+            <strong>Website Unlocks</strong>
+            <span>Official link drops live!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teaser Feature Chips -->
+      <div class="feature-chips" aria-label="What is coming in AyuEdu">
+        <span class="chip">📚 8,538 Board PYQs</span>
+        <span class="chip">🎯 Custom Practice</span>
+        <span class="chip">✨ vAyu AI Vision Tutor</span>
+        <span class="chip">📝 High-Yield Short Notes</span>
+        <span class="chip">💬 Community Doubts</span>
+      </div>
+    </section>
+
+    <!-- ==================== PHASE 2: LIVE VIDEO LOOP (4:50 PM - 5:00 PM IST) ==================== -->
+    <section id="phase-video" class="phase" aria-label="Launch video premiere" hidden>
+      <div class="premiere-header">
+        <div class="premiere-brand">
+          <img src="assets/logo_emblem.png" alt="AyuEdu" class="mini-logo" />
+          <span class="brand-word">Ayu<span class="accent-cyan">Edu</span></span>
+        </div>
+
+        <div class="live-pill">
+          <span class="pulse-dot red"></span>
+          <span>LIVE PREMIERE</span>
+        </div>
+
+        <div class="unlock-timer glass-pill">
+          <span>Website unlocks in</span>
+          <strong id="vid-countdown">10:00</strong>
+        </div>
+      </div>
+
+      <h2 class="premiere-title">
+        Playing Live Until <span class="gradient-text">5:00 PM Sharp!</span>
+      </h2>
+
+      <div class="video-theater">
+        <div class="theater-glow" aria-hidden="true"></div>
+        <div class="video-frame">
+          <video
+            id="launch-video"
+            src="assets/ayuedu-launch-video.mp4"
+            playsinline
+            loop
+            preload="auto"
+          ></video>
+
+          <!-- Overlay prompt if browser blocked unmuted autoplay -->
+          <button id="unmute-overlay" class="unmute-overlay" type="button" hidden>
+            <span class="unmute-ring"></span>
+            <span class="unmute-icon">🔊</span>
+            <span class="unmute-text">Tap for Sound</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="premiere-footer-bar">
+        <div class="premiere-note">
+          <span class="loop-icon" aria-hidden="true">🔁</span>
+          <span>Looping nonstop until the grand reveal at <strong>5:00:00 PM IST</strong></span>
+        </div>
+        <div class="premiere-controls">
+          <button id="vid-sound-btn" class="btn btn-glass btn-sm" type="button">
+            <span>🔊 Toggle Sound</span>
+          </button>
+          <button id="vid-pop-btn" class="btn btn-primary btn-sm" type="button">
+            <span>🎉 Pop Confetti</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PHASE 3: GRAND LAUNCH REVEAL (5:00 PM IST+) ==================== -->
+    <section id="phase-live" class="phase" aria-label="Official website launch reveal" hidden>
+      <div class="live-crest-wrap">
+        <div class="celebration-ring ring-a"></div>
+        <div class="celebration-ring ring-b"></div>
+        <div class="crest-glow strong"></div>
+        <img src="assets/logo_emblem.png" alt="AyuEdu Logo" class="brand-crest lg" />
+      </div>
+
+      <div class="status-pill celebration-pill">
+        <span class="pulse-dot green"></span>
+        <span>🎉 OFFICIALLY LIVE NOW</span>
+      </div>
+
+      <h1 class="hero-title reveal-title">
+        The Wait Is <span class="gradient-gold">Over!</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        <strong>AyuEdu</strong> is officially live for every Class 10 student. Jump in now for
+        <strong>8,538 Board PYQs</strong>, Custom Practice, <strong>vAyu AI Vision Tutor</strong>,
+        <strong>High-Yield Short Notes</strong>, and Community Doubts &mdash; all in one place!
+      </p>
+
+      <!-- Official Reveal Link Card -->
+      <div class="reveal-card">
+        <div class="reveal-card-inner">
+          <div class="reveal-eyebrow">Official Website Link</div>
+          <a
+            id="official-link"
+            href="https://ayuedu3.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="official-url"
+          >
+            https://ayuedu3.vercel.app
+          </a>
+
+          <div class="reveal-cta-row">
+            <a
+              href="https://ayuedu3.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-launch"
+              id="launch-cta-btn"
+            >
+              <span>🚀 Open AyuEdu Now</span>
+              <span class="arrow-shift" aria-hidden="true">&rarr;</span>
+            </a>
+            <button id="copy-link-btn" class="btn btn-glass" type="button">
+              <span>📋 Copy Link</span>
+            </button>
+          </div>
+
+          <div class="reveal-secondary-row">
+            <button id="live-pop-btn" class="mini-action" type="button">
+              <span>🎊 Fire Party Poppers</span>
+            </button>
+            <button id="replay-video-btn" class="mini-action" type="button">
+              <span>▶️ Watch Launch Film</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature Highlights -->
+      <div class="live-features-grid">
+        <div class="mini-feature glass-panel">
+          <span class="mf-icon">📚</span>
+          <strong>8,538 PYQs</strong>
+          <span>2019–2026 Boards</span>
+        </div>
+        <div class="mini-feature glass-panel">
+          <span class="mf-icon">🎯</span>
+          <strong>Custom Practice</strong>
+          <span>Target Weak Areas</span>
+        </div>
+        <div class="mini-feature glass-panel">
+          <span class="mf-icon">✨</span>
+          <strong>vAyu AI Tutor</strong>
+          <span>Photo Doubt Solving</span>
+        </div>
+        <div class="mini-feature glass-panel">
+          <span class="mf-icon">📝</span>
+          <strong>Short Notes</strong>
+          <span>Offline PDFs &amp; Maps</span>
+        </div>
+        <div class="mini-feature glass-panel">
+          <span class="mf-icon">💬</span>
+          <strong>Doubt Forum</strong>
+          <span>Learn Together</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Replay Video Modal (for Phase 3 visitors) -->
+  <div id="video-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="AyuEdu Launch Film" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>🎬 AyuEdu Official Launch Film</span>
+        <button id="close-modal-btn" class="modal-close" type="button" aria-label="Close video">&times;</button>
+      </div>
+      <div class="modal-video-wrap">
+        <video
+          id="modal-video"
+          src="assets/ayuedu-launch-video.mp4"
+          controls
+          playsinline
+          preload="metadata"
+        ></video>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <span>Built with 💙 for Class 10 Board Toppers &bull; <strong>AyuEdu</strong></span>
+    <span class="dot-sep">&bull;</span>
+    <span id="ist-clock" class="ist-clock">IST --:--:--</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
